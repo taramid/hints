@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\WisdomRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Mapping\Annotation as Gedmo;
 
 #[ORM\Entity(repositoryClass: WisdomRepository::class)]
 class Wisdom
@@ -24,6 +25,7 @@ class Wisdom
     private ?string $tags = null;
 
     #[ORM\Column]
+    #[Gedmo\Timestampable(on: 'create')]
     private ?\DateTimeImmutable $createdAt = null;
 
     public function getId(): ?int
