@@ -6,6 +6,7 @@ use App\Repository\WisdomRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: WisdomRepository::class)]
 class Wisdom
@@ -16,9 +17,11 @@ class Wisdom
     private ?int $id = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\NotBlank]
     private ?string $juice = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank]
     private ?string $explanation = null;
 
     #[ORM\Column(length: 255, nullable: true)]

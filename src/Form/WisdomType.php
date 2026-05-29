@@ -13,9 +13,9 @@ class WisdomType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('juice')
-            ->add('explanation')
-            ->add('tags')
+            ->add('juice', null, ['label' => 'ідея'])
+            ->add('explanation', null, ['label' => 'детально'])
+            ->add('tags', null, ['label' => 'теги'])
 //            ->add('createdAt', null, [
 //                'widget' => 'single_text',
 //            ])
