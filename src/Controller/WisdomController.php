@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Wisdom;
 use App\Form\WisdomType;
+use App\Repository\WisdomRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -17,10 +18,10 @@ final class WisdomController extends AbstractController
     ) {}
 
     #[Route('/', name: 'app_wisdom', methods: ['GET'])]
-    public function index(): Response
+    public function index(WisdomRepository $wisdomRepository): Response
     {
         return $this->render('wisdom/index.html.twig', [
-            'controller_name' => 'WisdomController',
+            'wisdom' => $wisdomRepository->findOneRandom(),
         ]);
     }
 

@@ -40,4 +40,19 @@ class WisdomRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+    public function findOneRandom(): ?Wisdom
+    {
+        $count = $this->count();
+
+        if (0 === $count) {
+            return null;
+        }
+
+        return $this->createQueryBuilder('w')
+            ->setFirstResult(random_int(0, $count - 1))
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }
