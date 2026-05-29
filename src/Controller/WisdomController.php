@@ -16,24 +16,38 @@ final class WisdomController extends AbstractController
         private readonly EntityManagerInterface $manager
     ) {}
 
-    #[Route('/', name: 'app_wisdom')]
-    public function index(Request $request): Response
+    #[Route('/', name: 'app_wisdom', methods: ['GET'])]
+    public function index(): Response
+    {
+        $wisdom = new Wisdom();
+        $wisdomForm = $this->createForm(WisdomType::class, $wisdom, [
+            'action' => $this->generateUrl('app_wisdom_new'),
+        ]);
+
+        return $this->render('wisdom/index.html.twig', [
+            'controller_name' => 'WisdomController',
+            'form' => $wisdomForm,
+        ]);
+    }
+
+    #[Route('/new', name: 'app_wisdom_new', methods: ['POST'])]
+    public function new(Request $request): Response
     {
         $wisdom = new Wisdom();
         $wisdomForm = $this->createForm(WisdomType::class, $wisdom);
 
         $wisdomForm->handleRequest($request);
-        if($wisdomForm->isSubmitted() && $wisdomForm->isValid()) {
-
+        if ($wisdomForm->isSubmitted() && $wisdomForm->isValid()) {
             $this->manager->persist($wisdom);
             $this->manager->flush();
 
             return $this->redirectToRoute('app_wisdom');
         }
 
+        // Re-render form with validation errors
         return $this->render('wisdom/index.html.twig', [
             'controller_name' => 'WisdomController',
-            'form'  => $wisdomForm,
+            'form' => $wisdomForm,
         ]);
     }
 }
