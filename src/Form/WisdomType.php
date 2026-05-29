@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\Wisdom;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -18,6 +19,7 @@ class WisdomType extends AbstractType
 //            ->add('createdAt', null, [
 //                'widget' => 'single_text',
 //            ])
+            ->add('submit', SubmitType::class)
         ;
     }
 
