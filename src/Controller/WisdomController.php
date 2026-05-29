@@ -21,7 +21,7 @@ final class WisdomController extends AbstractController
     {
         $wisdom = new Wisdom();
         $wisdomForm = $this->createForm(WisdomType::class, $wisdom, [
-            'action' => $this->generateUrl('app_wisdom_new'),
+            'action' => $this->generateUrl('app_wisdom_create'),
         ]);
 
         return $this->render('wisdom/index.html.twig', [
@@ -30,8 +30,8 @@ final class WisdomController extends AbstractController
         ]);
     }
 
-    #[Route('/new', name: 'app_wisdom_new', methods: ['POST'])]
-    public function new(Request $request): Response
+    #[Route('/new', name: 'app_wisdom_create', methods: ['POST'])]
+    public function create(Request $request): Response
     {
         $wisdom = new Wisdom();
         $wisdomForm = $this->createForm(WisdomType::class, $wisdom);
