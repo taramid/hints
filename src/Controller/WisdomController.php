@@ -19,8 +19,7 @@ final class WisdomController extends AbstractController
     #[Route('/', name: 'app_wisdom', methods: ['GET'])]
     public function index(): Response
     {
-        $wisdom = new Wisdom();
-        $wisdomForm = $this->createForm(WisdomType::class, $wisdom, [
+        $wisdomForm = $this->createForm(WisdomType::class, new Wisdom(), [
             'action' => $this->generateUrl('app_wisdom_create'),
         ]);
 
