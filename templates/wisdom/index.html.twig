@@ -34,7 +34,7 @@
         <div class="piece-of-wisdom">
             <div>{{ wisdom.id }}</div>
             <h3>{{ wisdom.juice }}</h3>
-            <pre style="white-space: pre-wrap;">{{ wisdom.explanation }}</pre>
+            <pre style="white-space: pre-wrap;">{{ wisdom.explanation | parse_code_block }}</pre>
         </div>
     {% else %}
         <p>No wisdom found.</p>
