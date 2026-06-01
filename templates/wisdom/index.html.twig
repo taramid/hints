@@ -28,7 +28,10 @@
 
 <div class="example-wrapper">
 
-    <a href="{{ path('app_wisdom_new') }}">ДОДАТИ</a>
+    <div style="display: flex; justify-content: space-between">
+        <a href="{{ path('app_wisdom_new') }}">ДОДАТИ</a>
+        <a href="{{ path('app_wisdom') }}">НАСТУПНЕ</a>
+    </div>
 
     {% if wisdom %}
         <div class="piece-of-wisdom">
