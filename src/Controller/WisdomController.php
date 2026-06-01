@@ -18,11 +18,18 @@ final class WisdomController extends AbstractController
     ) {}
 
     #[Route('/', name: 'app_wisdom', methods: ['GET'])]
-    public function index(WisdomRepository $wisdomRepository): Response
+    public function index(WisdomRepository $wisdomRepository, Request $request): Response
     {
-        return $this->render('wisdom/index.html.twig', [
-            'wisdom' => $wisdomRepository->findOneRandom(),
-        ]);
+        $session = $request->getSession();
+        $lastWisdomId = $session->get('last_wisdom_id');
+
+        $wisdom = $wisdomRepository->findOneRandom($lastWisdomId);
+
+        if ($wisdom) {
+            $session->set('last_wisdom_id', $wisdom->getId());
+        }
+
+        return $this->render('wisdom/index.html.twig', ['wisdom' => $wisdom]);
     }
 
     #[Route('/new', name: 'app_wisdom_new', methods: ['GET'])]
