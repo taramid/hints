@@ -59,12 +59,15 @@ class WisdomRepository extends ServiceEntityRepository
             return $excludeId !== null ? $this->findOneRandom() : null;
         }
 
-        return $this->createQueryBuilder('w')
-            ->andWhere($excludeId !== null ? 'w.id != :excludeId' : '1=1')
-            ->setParameter('excludeId', $excludeId)
+        $qb = $this->createQueryBuilder('w')
             ->setFirstResult(random_int(0, $count - 1))
-            ->setMaxResults(1)
-            ->getQuery()
-            ->getOneOrNullResult();
+            ->setMaxResults(1);
+
+        if (null !== $excludeId) {
+            $qb->andWhere('w.id != :excludeId')
+               ->setParameter('excludeId', $excludeId);
+        }
+
+        return $qb->getQuery()->getOneOrNullResult();
     }
 }
