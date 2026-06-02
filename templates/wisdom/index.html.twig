@@ -3,40 +3,18 @@
 {% block title %}Hello WisdomController!{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
 
-    .piece-of-wisdom {
-        border: 1px solid grey;
-        border-radius: 5px;
-        padding: 0 10px 10px 10px;
-        margin-top: 10px;
-        background-color: wheat;
-        position: relative;
-    }
+<div class="mx-auto w-full sm:w-5/6 sm:max-w-2xl px-1">
 
-    .piece-of-wisdom > div:first-child {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        opacity: .44;
-        font-size: 22px
-    }
-
-</style>
-
-<div class="example-wrapper">
-
-    <div style="display: flex; justify-content: space-between">
+    <div class="flex justify-between mt-3 text-xl px-3">
         <a href="{{ path('app_wisdom_new') }}">ДОДАТИ</a>
         <a href="{{ path('app_wisdom') }}">НАСТУПНЕ</a>
     </div>
 
     {% if wisdom %}
-        <div class="piece-of-wisdom">
-            <div>{{ wisdom.id }}</div>
-            <h3>{{ wisdom.juice }}</h3>
+        <div class="wisdom relative border-1 border-solid border-amber-500 rounded-md mt-3 p-3 bg-amber-200">
+            <div class="absolute top-1 right-3 text-amber-500">{{ wisdom.id }}</div>
+            <h3 class="font-semibold text-xl text-amber-600 pb-1.5">{{ wisdom.juice }}</h3>
             <pre style="white-space: pre-wrap;">{{ wisdom.explanation | parse_code_block }}</pre>
         </div>
     {% else %}

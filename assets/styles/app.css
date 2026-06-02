@@ -3,3 +3,7 @@
 body {
     background-color: lightskyblue;
 }
+
+.wisdom code {
+    @apply bg-amber-50 text-pink-600 px-1 rounded;
+}
