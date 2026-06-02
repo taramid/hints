@@ -6,16 +6,18 @@
 
 <div class="mx-auto w-full sm:w-5/6 sm:max-w-2xl px-1">
 
-    <div class="flex justify-between mt-3 text-xl px-3">
+    <div class="flex justify-between mt-3 text-xl px-1">
         <a href="{{ path('app_wisdom_new') }}">ДОДАТИ</a>
         <a href="{{ path('app_wisdom') }}">НАСТУПНЕ</a>
     </div>
 
     {% if wisdom %}
-        <div class="wisdom relative border-1 border-solid border-amber-500 rounded-md mt-3 p-3 bg-amber-200">
-            <div class="absolute top-1 right-3 text-amber-500">{{ wisdom.id }}</div>
-            <h3 class="font-semibold text-xl text-amber-600 pb-1.5">{{ wisdom.juice }}</h3>
-            <pre style="white-space: pre-wrap;">{{ wisdom.explanation | parse_code_block }}</pre>
+        <div class="wisdom border-1 border-solid border-amber-500 rounded-md mt-3 p-3 bg-amber-200">
+            <div class="flex justify-between text-xl pb-1.5">
+                <h3 class="text-amber-600 font-semibold">{{ wisdom.juice }}</h3>
+                <div class="text-amber-400">{{ wisdom.id }}</div>
+            </div>
+            <pre class="whitespace-pre-wrap">{{ wisdom.explanation | parse_code_block }}</pre>
         </div>
     {% else %}
         <p>No wisdom found.</p>
