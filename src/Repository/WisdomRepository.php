@@ -41,7 +41,7 @@ class WisdomRepository extends ServiceEntityRepository
     //        ;
     //    }
 
-    public function findOneRandom(?int $excludeId = null): ?Wisdom
+    public function findOneRandomBut(?int $excludeId = null): ?Wisdom
     {
         $qb = $this->createQueryBuilder('w');
 
@@ -56,7 +56,7 @@ class WisdomRepository extends ServiceEntityRepository
 
         if (0 === $count) {
             // If excluding leaves no results, fall back to any random item
-            return $excludeId !== null ? $this->findOneRandom() : null;
+            return $excludeId !== null ? $this->findOneRandomBut() : null;
         }
 
         $qb = $this->createQueryBuilder('w')

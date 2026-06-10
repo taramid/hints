@@ -29,7 +29,7 @@ final class WisdomController extends AbstractController
             $wisdom = $wisdomRepository->find($newWisdomId[0]);
         } else {
             $lastWisdomId = $session->get('last_wisdom_id');
-            $wisdom = $wisdomRepository->findOneRandom($lastWisdomId);
+            $wisdom = $wisdomRepository->findOneRandomBut($lastWisdomId);
         }
 
         if ($wisdom) {
