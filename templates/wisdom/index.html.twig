@@ -23,5 +23,11 @@
         <p>No wisdom found.</p>
     {% endif %}
 
+    {% for message in app.flashes('notice') %}
+        <div class="bg-green-300 mt-3 p-2">
+            {{ message }}
+        </div>
+    {% endfor %}
+
 </div>
 {% endblock %}

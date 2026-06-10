@@ -62,6 +62,8 @@ final class WisdomController extends AbstractController
             $this->manager->persist($wisdom);
             $this->manager->flush();
 
+            $this->addFlash('notice', 'успішно додано :)');
+
             $this->addFlash('new_wisdom_id', $wisdom->getId());
 
             return $this->redirectToRoute('app_wisdom');
