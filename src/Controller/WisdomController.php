@@ -21,13 +21,14 @@ final class WisdomController extends AbstractController
     public function index(WisdomRepository $wisdomRepository, Request $request): Response
     {
         $session = $request->getSession();
-        $lastWisdomId = $session->get('last_wisdom_id');
+        $flashBag = $session->getFlashBag();
 
-        // Check if we should show the newly created wisdom
-        $newWisdomId = $this->get('request_stack')->getCurrentRequest()->getSession()->getFlashBag()->get('new_wisdom_id');
-        if ($newWisdomId) {
+        $newWisdomId = $flashBag->get('new_wisdom_id');
+
+        if (!empty($newWisdomId[0])) {
             $wisdom = $wisdomRepository->find($newWisdomId[0]);
         } else {
+            $lastWisdomId = $session->get('last_wisdom_id');
             $wisdom = $wisdomRepository->findOneRandom($lastWisdomId);
         }
 
@@ -61,7 +62,7 @@ final class WisdomController extends AbstractController
             $this->manager->persist($wisdom);
             $this->manager->flush();
 
-            $request->getSession()->getFlashBag()->add('new_wisdom_id', $wisdom->getId());
+            $this->addFlash('new_wisdom_id', $wisdom->getId());
 
             return $this->redirectToRoute('app_wisdom');
         }
