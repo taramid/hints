@@ -1,0 +1,33 @@
+
+{% block form_row %}
+    <div class="mb-4">
+        {{ form_label(form) }}
+        {{ form_widget(form) }}
+{#        {{ form_errors(form) }}#}
+    </div>
+{% endblock %}
+
+
+{% block form_label %}
+    {% if label is same as(false) %}
+    {% else %}
+        <label class="block sm:inline-block sm:w-1/4 text-gray-600 mb-1">
+            {{ label }}
+        </label>
+    {% endif %}
+{% endblock %}
+
+
+{% block widget_attributes %}
+    {#    id="{{ id }}" name="{{ full_name }}"{% if read_only %} readonly{% endif %}#}
+    {#    {% if disabled %} disabled{% endif %}{% if required %} required{% endif %}#}
+    {{ block('attributes') }}
+{% endblock %}
+
+
+{% block text_widget -%}
+    {% set attr = attr|merge({class: attr.class|default('') ~ ' block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm py-2 px-3 border'}) %}
+    {#    {{- parent() -}}#}
+{%- endblock text_widget %}
+
+

@@ -1,5 +1,7 @@
 {% extends 'base.html.twig' %}
 
+{% form_theme form 'form/theme.html.twig' %}
+
 {% block title %}Hello WisdomController!{% endblock %}
 
 {% block body %}
@@ -10,9 +12,10 @@
     .example-wrapper #wisdom > div { margin-bottom: 1rem; }
 </style>
 
-<div class="example-wrapper">
+<div class="border-1">
     {{ form(form) }}
     <a href="{{ path('app_wisdom') }}">не буду</a>
 </div>
 
+    {{  dump(form) }}
 {% endblock %}
