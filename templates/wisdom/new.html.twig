@@ -2,20 +2,17 @@
 
 {% form_theme form 'form/theme.html.twig' %}
 
-{% block title %}Hello WisdomController!{% endblock %}
+{% block title %}Додати мудрість{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-    .example-wrapper label { display: inline-block; width: 144px; }
-    .example-wrapper #wisdom > div { margin-bottom: 1rem; }
-</style>
+<div class="bg-white rounded-lg shadow-md p-4 sm:p-6 mt-3">
+    <div class="flex items-center justify-between mb-4">
+        <h1 class="text-xl sm:text-2xl font-semibold text-gray-800">Нова мудрість</h1>
+        <a href="{{ path('app_wisdom') }}" class="text-sm text-amber-600 hover:text-amber-700 underline">← назад</a>
+    </div>
 
-<div class="border-1">
-    {{ form(form) }}
-    <a href="{{ path('app_wisdom') }}">не буду</a>
+    {{ form_start(form, {'attr': {'class': 'space-y-4'}}) }}
+        {{ form_widget(form) }}
+    {{ form_end(form) }}
 </div>
-
-    {{  dump(form) }}
 {% endblock %}

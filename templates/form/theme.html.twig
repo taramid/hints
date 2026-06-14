@@ -1,9 +1,8 @@
-
 {% block form_row %}
     <div class="mb-4">
         {{ form_label(form) }}
         {{ form_widget(form) }}
-{#        {{ form_errors(form) }}#}
+        {{ form_errors(form) }}
     </div>
 {% endblock %}
 
@@ -19,15 +18,41 @@
 
 
 {% block widget_attributes %}
-    {#    id="{{ id }}" name="{{ full_name }}"{% if read_only %} readonly{% endif %}#}
-    {#    {% if disabled %} disabled{% endif %}{% if required %} required{% endif %}#}
     {{ block('attributes') }}
 {% endblock %}
 
 
 {% block text_widget -%}
-    {% set attr = attr|merge({class: attr.class|default('') ~ ' block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm py-2 px-3 border'}) %}
-    {#    {{- parent() -}}#}
+    {% set attr = attr|merge({class: attr.class|default('') ~ ' block w-full rounded-md border border-gray-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm py-2 px-3'}) %}
+    {%- set type = type|default('text') -%}
+    {%- if type == 'range' or type == 'color' -%}
+        {%- set required = false -%}
+    {%- endif -%}
+    <input type="{{ type }}" {{ block('widget_attributes') }} {% if value is not empty %}value="{{ value }}" {% endif %}/>
 {%- endblock text_widget %}
 
 
+{% block textarea_widget -%}
+    {% set attr = attr|merge({class: attr.class|default('') ~ ' block w-full rounded-md border border-gray-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm py-2 px-3'}) %}
+    <textarea {{ block('widget_attributes') }}>{{ value }}</textarea>
+{%- endblock textarea_widget %}
+
+
+{% block submit_widget -%}
+    {% set type = type|default('submit') %}
+    {% set attr = attr|merge({class: attr.class|default('') ~ ' inline-flex items-center px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-medium rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 sm:text-sm transition-colors cursor-pointer'}) %}
+    <button type="{{ type }}" {{ block('button_attributes') }}>
+        {{- block('form_label_content') -}}
+    </button>
+{%- endblock submit_widget %}
+
+
+{% block form_errors %}
+    {% if errors %}
+        <div class="mt-1">
+            {% for error in errors %}
+                <span class="text-sm text-red-600">{{ error.message }}</span>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}
