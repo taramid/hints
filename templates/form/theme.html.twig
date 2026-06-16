@@ -6,21 +6,13 @@
     </div>
 {% endblock %}
 
-
 {% block form_label %}
-    {% if label is same as(false) %}
-    {% else %}
+    {% if label is not same as(false) %}
         <label class="block sm:inline-block sm:w-1/4 text-amber-500 mb-1">
             {{ label }}
         </label>
     {% endif %}
 {% endblock %}
-
-
-{% block widget_attributes %}
-    id="{{ id }}" name="{{ full_name }}"{% if disabled %} disabled{% endif %}{% if readonly is defined and readonly %} readonly{% endif %} {{ block('attributes') }}
-{% endblock %}
-
 
 {% block text_widget -%}
     {% set attr = attr|merge({class: attr.class|default('') ~ ' block w-full rounded-md border border-gray-300 focus:border-amber-500 focus:ring-amber-500 sm:text-sm py-2 px-3'}) %}
@@ -28,12 +20,10 @@
     <input type="{{ type }}" {{ block('widget_attributes') }} {% if value is not empty %}value="{{ value }}" {% endif %}/>
 {%- endblock text_widget %}
 
-
 {% block textarea_widget -%}
     {% set attr = attr|merge({class: attr.class|default('') ~ ' block w-full rounded-md border border-gray-300 focus:border-amber-500 focus:ring-amber-500 sm:text-sm py-2 px-3'}) %}
     <textarea {{ block('widget_attributes') }}>{{ value }}</textarea>
 {%- endblock textarea_widget %}
-
 
 {% block submit_widget -%}
     {% set type = type|default('submit') %}
@@ -42,7 +32,6 @@
         {{- block('form_label_content') -}}
     </button>
 {%- endblock submit_widget %}
-
 
 {% block form_errors %}
     {% if errors %}
