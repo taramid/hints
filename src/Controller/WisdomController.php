@@ -13,10 +13,6 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class WisdomController extends AbstractController
 {
-    public function __construct(
-        private readonly EntityManagerInterface $manager
-    ) {}
-
     #[Route('/', name: 'app_wisdom', methods: ['GET'])]
     public function index(WisdomRepository $wisdomRepository, Request $request): Response
     {
@@ -39,40 +35,28 @@ final class WisdomController extends AbstractController
         return $this->render('wisdom/index.html.twig', ['wisdom' => $wisdom]);
     }
 
-    #[Route('/new', name: 'app_wisdom_new', methods: ['GET'])]
-    public function new(): Response
-    {
-        $wisdomForm = $this->createForm(WisdomType::class, new Wisdom(), [
-            'action' => $this->generateUrl('app_wisdom_create'),
-        ]);
 
-        return $this->render('wisdom/new.html.twig', [
-            'form' => $wisdomForm,
-        ]);
-    }
-
-    #[Route('/create', name: 'app_wisdom_create', methods: ['POST'])]
-    public function create(Request $request): Response
+    #[Route('/new', name: 'app_wisdom_new', methods: ['GET', 'POST'])]
+    public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $wisdom = new Wisdom();
-        $wisdomForm = $this->createForm(WisdomType::class, $wisdom);
+        $form = $this->createForm(WisdomType::class, $wisdom);
 
-        $wisdomForm->handleRequest($request);
-        if ($wisdomForm->isSubmitted() && $wisdomForm->isValid()) {
-            $this->manager->persist($wisdom);
-            $this->manager->flush();
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($wisdom);
+            $entityManager->flush();
 
             $this->addFlash('notice', 'успішно додано :)');
 
             $this->addFlash('new_wisdom_id', $wisdom->getId());
 
-            return $this->redirectToRoute('app_wisdom');
+            return $this->redirectToRoute('app_wisdom', [], Response::HTTP_SEE_OTHER);
         }
 
-        // Re-render form with validation errors
-        return $this->render('wisdom/index.html.twig', [
-            'controller_name' => 'WisdomController',
-            'form' => $wisdomForm,
+        return $this->render('wisdom/new.html.twig', [
+            'form' => $form,
         ]);
     }
 }
