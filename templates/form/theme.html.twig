@@ -18,7 +18,7 @@
 
 
 {% block widget_attributes %}
-    {{ block('attributes') }}
+    id="{{ id }}" name="{{ full_name }}"{% if disabled %} disabled{% endif %}{% if readonly is defined and readonly %} readonly{% endif %} {{ block('attributes') }}
 {% endblock %}
 
 
