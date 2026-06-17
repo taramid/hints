@@ -13,8 +13,8 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class WisdomController extends AbstractController
 {
-    #[Route('/', name: 'app_wisdom', methods: ['GET'])]
-    public function index(WisdomRepository $wisdomRepository, Request $request): Response
+    #[Route('/', name: 'app_wisdom_random', methods: ['GET'])]
+    public function random(WisdomRepository $wisdomRepository, Request $request): Response
     {
         $session = $request->getSession();
         $flashBag = $session->getFlashBag();
@@ -32,7 +32,7 @@ final class WisdomController extends AbstractController
             $session->set('last_wisdom_id', $wisdom->id);
         }
 
-        return $this->render('wisdom/index.html.twig', ['wisdom' => $wisdom]);
+        return $this->render('wisdom/random.html.twig', ['wisdom' => $wisdom]);
     }
 
 
@@ -52,7 +52,7 @@ final class WisdomController extends AbstractController
 
             $this->addFlash('new_wisdom_id', $wisdom->id);
 
-            return $this->redirectToRoute('app_wisdom', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_wisdom_random', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('wisdom/new.html.twig', [
