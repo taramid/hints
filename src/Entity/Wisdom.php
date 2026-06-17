@@ -14,7 +14,13 @@ class Wisdom
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    private ?int $id = null;
+    public ?int $id = null {
+//         get {
+//             return $this->id;
+//         }
+//         I was told above should cause recursion
+        get => $this->id;
+    }
 
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\NotBlank]
@@ -30,11 +36,6 @@ class Wisdom
     #[ORM\Column]
     #[Gedmo\Timestampable(on: 'create')]
     private ?\DateTimeImmutable $createdAt = null;
-
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
 
     public function getJuice(): ?string
     {

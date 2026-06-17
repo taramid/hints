@@ -29,7 +29,7 @@ final class WisdomController extends AbstractController
         }
 
         if ($wisdom) {
-            $session->set('last_wisdom_id', $wisdom->getId());
+            $session->set('last_wisdom_id', $wisdom->id);
         }
 
         return $this->render('wisdom/index.html.twig', ['wisdom' => $wisdom]);
@@ -50,7 +50,7 @@ final class WisdomController extends AbstractController
 
             $this->addFlash('notice', 'успішно додано :)');
 
-            $this->addFlash('new_wisdom_id', $wisdom->getId());
+            $this->addFlash('new_wisdom_id', $wisdom->id);
 
             return $this->redirectToRoute('app_wisdom', [], Response::HTTP_SEE_OTHER);
         }
