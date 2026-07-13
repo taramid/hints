@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="app@localhost" uuid="31cf0112-d46d-48f7-864a-b4101993439c">
+    <data-source source="LOCAL" name="wisdom@localhost" uuid="ad5effc8-e4d6-4452-89ce-d06fb8e408aa">
       <driver-ref>postgresql</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.postgresql.Driver</jdbc-driver>
-      <jdbc-url>jdbc:postgresql://localhost:5432/app</jdbc-url>
+      <jdbc-url>jdbc:postgresql://localhost:5432/wisdom</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
   </component>
