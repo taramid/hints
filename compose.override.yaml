@@ -5,7 +5,7 @@ services:
   database:
     profiles: ["manual"]   # exclude from `up` unless you ask for it
     ports:
-      - "5432:5432"
+      - "5432"
 ###< doctrine/doctrine-bundle ###
 
 ###> symfony/mailer ###
