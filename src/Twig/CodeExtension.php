@@ -12,7 +12,22 @@ class CodeExtension
         return preg_replace(
             '/`([^`]+)`/',
             '<code>$1</code>',
-            htmlspecialchars($text, ENT_QUOTES, 'UTF-8')
+            $text
+        );
+    }
+
+    #[AsTwigFilter('parse_urls', isSafe: ['html'])]
+    public function parseUrls(string $text): string
+    {
+        return preg_replace_callback(
+            '/(https?:\/\/[^\s<]+?)([.,;:!?)]*)/i',
+            static function (array $matches): string {
+                $url = $matches[1];
+                $punctuation = $matches[2];
+
+                return '<a href="' . $url . '" target="_blank" rel="noopener noreferrer">' . $url . '</a>' . $punctuation;
+            },
+            $text
         );
     }
 }
