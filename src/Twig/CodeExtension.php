@@ -20,7 +20,7 @@ class CodeExtension
     public function parseUrls(string $text): string
     {
         return preg_replace_callback(
-            '/(https?:\/\/[^\s<]+?)([.,;:!?)]*)/i',
+            '/(https?:\/\/[^\s<]+(?<![.,;:!?)]))([.,;:!?)]*)/i',
             static function (array $matches): string {
                 $url = $matches[1];
                 $punctuation = $matches[2];
